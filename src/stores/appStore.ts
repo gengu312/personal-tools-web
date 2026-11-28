@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { AppState, Theme, ToolCategory } from '../types';
+import { AppState, Theme, CategoryFilter } from '../types';
 
 // 主题相关的工具函数
 const getSystemTheme = (): Theme => {
@@ -61,7 +61,7 @@ export const useAppStore = create<AppState>()(
 
       // 搜索和筛选相关的方法
       setSearchQuery: (query: string) => set({ searchQuery: query }),
-      setSelectedCategory: (category: ToolCategory | 'all') => set({ selectedCategory: category }),
+      setSelectedCategory: (category: CategoryFilter) => set({ selectedCategory: category }),
 
       // 加载状态
       setLoading: (loading: boolean) => set({ isLoading: loading }),

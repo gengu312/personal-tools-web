@@ -1,7 +1,15 @@
 import React, { useState, useEffect } from 'react';
 
+interface UnitDef {
+  name: string;
+  factor?: number;
+  convert?: (val: number, to: string) => number;
+}
+
+type ConversionType = 'length' | 'weight' | 'temperature' | 'area' | 'volume' | 'speed';
+
 // 单位转换配置
-const CONVERSION_UNITS = {
+const CONVERSION_UNITS: Record<ConversionType, { name: string; units: Record<string, UnitDef> }> = {
   length: {
     name: '长度',
     units: {
@@ -85,8 +93,6 @@ const CONVERSION_UNITS = {
   }
 };
 
-type ConversionType = keyof typeof CONVERSION_UNITS;
-
 const UnitConverter: React.FC = () => {
   const [selectedType, setSelectedType] = useState<ConversionType>('length');
   const [fromUnit, setFromUnit] = useState('m');
@@ -107,16 +113,16 @@ const UnitConverter: React.FC = () => {
     
     // 温度转换特殊处理
     if (type === 'temperature') {
-      const fromUnit = units[from as keyof typeof units];
-      if (fromUnit && 'convert' in fromUnit) {
+      const fromUnit = units[from];
+      if (fromUnit?.convert) {
         return fromUnit.convert(value, to);
       }
       return value;
     }
 
     // 其他单位转换
-    const fromFactor = units[from as keyof typeof units]?.factor || 1;
-    const toFactor = units[to as keyof typeof units]?.factor || 1;
+    const fromFactor = units[from]?.factor || 1;
+    const toFactor = units[to]?.factor || 1;
     
     // 先转换为基准单位，再转换为目标单位
     const baseValue = value * fromFactor;
@@ -161,7 +167,7 @@ const UnitConverter: React.FC = () => {
   // 获取单位显示名称
   const getUnitDisplayName = (unitKey: string) => {
     const units = getCurrentUnits();
-    return units[unitKey as keyof typeof units]?.name || unitKey;
+    return units[unitKey]?.name || unitKey;
   };
 
   return (

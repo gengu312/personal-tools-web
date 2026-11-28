@@ -54,7 +54,7 @@ export const TOOLS: Tool[] = [
     icon: '🧮',
     component: 'Calculator',
     isNew: true,
-    isHot: true
+    isPopular: true
   },
   {
     id: 'unit-converter',
@@ -64,7 +64,7 @@ export const TOOLS: Tool[] = [
     icon: '🔄',
     component: 'UnitConverter',
     isNew: true,
-    isHot: false
+    isPopular: false
   },
   {
     id: 'password-generator',
@@ -74,7 +74,7 @@ export const TOOLS: Tool[] = [
     icon: '🔐',
     component: 'PasswordGenerator',
     isNew: true,
-    isHot: true
+    isPopular: true
   },
   {
     id: 'color-picker',
@@ -84,12 +84,13 @@ export const TOOLS: Tool[] = [
     icon: '🎨',
     component: 'ColorPicker',
     isNew: true,
-    isHot: false
+    isPopular: false
   }
 ];
 
 // 获取工具分类
 export const getToolsByCategory = (categoryId: string) => {
+  if (categoryId === 'all') return TOOLS;
   return TOOLS.filter(tool => tool.category === categoryId);
 };
 
@@ -114,5 +115,5 @@ export const searchTools = (query: string) => {
 
 // 获取工具分类配置
 export const getCategoryConfig = (categoryId: string) => {
-  return TOOL_CATEGORIES.find(cat => cat.id === categoryId);
+  return TOOL_CATEGORIES[categoryId as ToolCategory];
 };

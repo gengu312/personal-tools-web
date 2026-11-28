@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { BrowserRouter as Router } from 'react-router-dom';
 import { Tool } from './types';
 import { TOOLS, searchTools } from './utils/tools';
 import { useAppStore } from './stores/appStore';
@@ -15,7 +15,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   // 从store获取状态
-  const { searchQuery, selectedCategory, setLoading } = useAppStore();
+  const { searchQuery, selectedCategory, favoriteTools, recentTools, setLoading } = useAppStore();
 
   // 初始化加载
   useEffect(() => {
@@ -29,20 +29,21 @@ function App() {
 
   // 过滤工具
   useEffect(() => {
-    let filtered = TOOLS;
+    let filtered = searchQuery ? searchTools(searchQuery) : TOOLS;
 
-    // 按分类筛选
-    if (selectedCategory !== 'all') {
+    // 按分类筛选，收藏与最近使用按 store 中的工具 ID 过滤
+    if (selectedCategory === 'favorites') {
+      filtered = filtered.filter(tool => favoriteTools.includes(tool.id));
+    } else if (selectedCategory === 'recent') {
+      filtered = recentTools
+        .map(id => filtered.find(tool => tool.id === id))
+        .filter((tool): tool is Tool => Boolean(tool));
+    } else if (selectedCategory !== 'all') {
       filtered = filtered.filter(tool => tool.category === selectedCategory);
     }
 
-    // 按搜索词筛选
-    if (searchQuery) {
-      filtered = searchTools(searchQuery);
-    }
-
     setFilteredTools(filtered);
-  }, [searchQuery, selectedCategory]);
+  }, [searchQuery, selectedCategory, favoriteTools, recentTools]);
 
   // 处理工具选择
   const handleToolSelect = (tool: Tool) => {

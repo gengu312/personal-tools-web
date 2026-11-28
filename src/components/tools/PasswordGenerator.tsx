@@ -77,7 +77,7 @@ const PasswordGenerator: React.FC = () => {
     
     // 将必需的字符插入到随机位置
     let finalPassword = generatedPassword;
-    requiredChars.forEach((char, index) => {
+    requiredChars.forEach((char) => {
       const position = Math.floor(Math.random() * (finalPassword.length + 1));
       finalPassword = finalPassword.slice(0, position) + char + finalPassword.slice(position);
     });

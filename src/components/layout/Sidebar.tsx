@@ -1,7 +1,7 @@
 import React from 'react';
-import { Tool, ToolCategory } from '../../types';
+import { CategoryFilter } from '../../types';
 import { useAppStore } from '../../stores/appStore';
-import { TOOL_CATEGORIES, getToolsByCategory } from '../../utils/tools';
+import { getToolsByCategory } from '../../utils/tools';
 
 const Sidebar: React.FC = () => {
   const { selectedCategory, setSelectedCategory, favoriteTools, recentTools } = useAppStore();
@@ -14,7 +14,7 @@ const Sidebar: React.FC = () => {
 
   // 处理分类选择
   const handleCategorySelect = (categoryId: string) => {
-    setSelectedCategory(categoryId as ToolCategory | 'all' | 'favorites' | 'recent');
+    setSelectedCategory(categoryId as CategoryFilter);
   };
 
   return (

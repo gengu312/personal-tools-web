@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Search, Sun, Moon, Settings, Heart } from 'lucide-react';
 import { useAppStore } from '../../stores/appStore';
 import { TOOL_CATEGORIES } from '../../utils/tools';
-import { ToolCategory } from '../../types';
+import { CategoryFilter, Theme } from '../../types';
 
 const Header: React.FC = () => {
   const { 
@@ -44,7 +44,7 @@ const Header: React.FC = () => {
 
   // 处理分类选择
   const handleCategoryChange = (category: string) => {
-    setSelectedCategory(category as ToolCategory | 'all');
+    setSelectedCategory(category as CategoryFilter);
   };
 
   return (

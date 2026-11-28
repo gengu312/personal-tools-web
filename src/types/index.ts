@@ -5,19 +5,24 @@ export interface Tool {
   description: string;
   category: ToolCategory;
   icon: string;
-  component: React.ComponentType;
+  // 组件名，由 ToolDetail 按名称懒加载
+  component: string;
   isNew?: boolean;
   isPopular?: boolean;
 }
 
 export type ToolCategory = 
-  | 'calculator'
-  | 'converter' 
+  | 'development'
   | 'text'
-  | 'developer'
   | 'image'
-  | 'life'
+  | 'color'
+  | 'converter'
+  | 'calculator'
+  | 'generator'
   | 'other';
+
+// 侧边栏快速访问的虚拟分类
+export type CategoryFilter = ToolCategory | 'all' | 'favorites' | 'recent';
 
 export interface ToolCategoryConfig {
   id: ToolCategory;
@@ -75,8 +80,14 @@ export interface AppState {
   favoriteTools: string[];
   recentTools: string[];
   searchQuery: string;
-  selectedCategory: ToolCategory | 'all';
+  selectedCategory: CategoryFilter;
   isLoading: boolean;
+  setTheme: (theme: Theme) => void;
+  toggleFavorite: (toolId: string) => void;
+  addRecentTool: (toolId: string) => void;
+  setSearchQuery: (query: string) => void;
+  setSelectedCategory: (category: CategoryFilter) => void;
+  setLoading: (loading: boolean) => void;
 }
 
 // 组件属性类型

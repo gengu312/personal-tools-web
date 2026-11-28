@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tool, ToolCategory } from '../../types';
+import { Tool } from '../../types';
 import { useAppStore } from '../../stores/appStore';
 import ToolCard from '../common/ToolCard';
 
